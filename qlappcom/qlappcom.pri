@@ -3,7 +3,7 @@
 # 注意：test_*.cpp / doctest.h / webcreds_cli.cpp 走独立 g++ 脚本，不在此列。
 
 QLAPPCOM_CPP = $$PWD/aigptbot.cpp $$PWD/aigpt_sessions.cpp $$PWD/avatar_manager.cpp \
-    $$PWD/cache_db.cpp $$PWD/cache_fs.cpp $$PWD/channel_db.cpp $$PWD/edgedrm.cpp $$PWD/eventpoller.cpp \
+    $$PWD/cache_db.cpp $$PWD/cache_fs.cpp $$PWD/avif_cache.cpp $$PWD/channel_db.cpp $$PWD/edgedrm.cpp $$PWD/eventpoller.cpp \
     $$PWD/fanyibot.cpp $$PWD/imageinputconfirm.cpp $$PWD/loadingbar.cpp $$PWD/linkpreview.cpp \
     $$PWD/media_shmem_cache.cpp $$PWD/message_db.cpp $$PWD/messageattribdefs.cpp $$PWD/netproxy.cpp \
     $$PWD/pasteuploader.cpp $$PWD/pending_db.cpp $$PWD/photoviewer.cpp \
@@ -13,7 +13,7 @@ QLAPPCOM_CPP = $$PWD/aigptbot.cpp $$PWD/aigpt_sessions.cpp $$PWD/avatar_manager.
     $$PWD/webcreds.cpp $$PWD/webcredsdialog.cpp $$PWD/websearchbot.cpp
 
 QLAPPCOM_HDR = $$PWD/aigptbot.h $$PWD/aigpt_sessions.h $$PWD/avatar_manager.h \
-    $$PWD/cache_db.h $$PWD/cache_fs.h $$PWD/channel_db.h $$PWD/edgedrm.h $$PWD/eventpoller.h \
+    $$PWD/cache_db.h $$PWD/cache_fs.h $$PWD/avif_cache.h $$PWD/channel_db.h $$PWD/edgedrm.h $$PWD/eventpoller.h \
     $$PWD/fanyibot.h $$PWD/imageinputconfirm.h $$PWD/loadingbar.h $$PWD/linkpreview.h \
     $$PWD/media_shmem_cache.h $$PWD/message_db.h $$PWD/messageattribdefs.h $$PWD/netproxy.h \
     $$PWD/pasteuploader.h $$PWD/pending_db.h $$PWD/photoviewer.h \
