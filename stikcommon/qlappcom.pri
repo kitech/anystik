@@ -36,6 +36,7 @@ QLAPPCOM_DIR = $$PWD/../qlappcom
 QLAPPCOM_SOURCES = \
     $$PWD/../qlcomp/cJSON.c \
     $$QLAPPCOM_DIR/eventpoller.cpp \
+    $$QLAPPCOM_DIR/avif_cache.cpp \
     $$QLAPPCOM_DIR/storage.cpp \
     $$QLAPPCOM_DIR/channel_db.cpp \
     $$QLAPPCOM_DIR/message_db.cpp \
@@ -51,6 +52,7 @@ QLAPPCOM_SOURCES = \
 QLAPPCOM_HEADERS = \
     $$PWD/../qlcomp/cJSON.h \
     $$QLAPPCOM_DIR/eventpoller.h \
+    $$QLAPPCOM_DIR/avif_cache.h \
     $$QLAPPCOM_DIR/storage.h \
     $$QLAPPCOM_DIR/channel_db.h \
     $$QLAPPCOM_DIR/message_db.h \

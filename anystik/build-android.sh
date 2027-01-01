@@ -2,7 +2,7 @@
 set -e
 export JAVA_HOME=/opt/jdk-17.0.13+11
 export ANDROID_SDK_ROOT=/opt/android-sdk
-export ANDROID_NDK_ROOT=/opt/android-ndk-r26b
+export ANDROID_NDK_ROOT=/opt/android-ndk-r25c
 
 APP_VERSION_CODE=$(git rev-list --count HEAD)
 if [ -z "$APP_VERSION_CODE" ]; then APP_VERSION_CODE=1; fi

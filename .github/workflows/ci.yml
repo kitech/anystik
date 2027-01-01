@@ -46,7 +46,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential pkg-config
           sudo apt-get install -y libgl-dev libegl-dev libfontconfig-dev libxkbcommon-dev
-          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libsqlite3-dev
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libsqlite3-dev libheif-dev
       - name: Cache QSkinny
         uses: actions/cache@v4
         id: cache-qskinny
@@ -129,10 +129,10 @@ jobs:
           # JDK 17.0.13+11 → /opt/jdk-17.0.13+11（与本地一致）
           cd /opt && sudo wget -q https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.13%2B11/OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz
           sudo tar xzf OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz && sudo rm OpenJDK17U-jdk_x64_linux_hotspot_17.0.13_11.tar.gz
-          # NDK r26b → /opt/android-ndk-r26b
+          # NDK r25c → /opt/android-ndk-r25c（与 qsk/本地 build-android.sh 一致）
           sudo apt-get update && sudo apt-get install -y unzip
-          sudo wget -q https://dl.google.com/android/repository/android-ndk-r26b-linux.zip
-          sudo unzip -q android-ndk-r26b-linux.zip && sudo rm android-ndk-r26b-linux.zip
+          sudo wget -q https://dl.google.com/android/repository/android-ndk-r25c-linux.zip
+          sudo unzip -q android-ndk-r25c-linux.zip && sudo rm android-ndk-r25c-linux.zip
           # SDK 软链到本地同款路径
           sudo ln -sfn "$ANDROID_HOME" /opt/android-sdk
           # 补装 platforms;android-33（build-android.sh: androidCompileSdkVersion=android-33）
@@ -163,6 +163,8 @@ jobs:
           ln -sfn "$HOST_DIR" /opt/qt/6.7.3/gcc_64
       - name: Install EGL dependencies
         run: sudo apt-get update && sudo apt-get install -y libegl1-mesa-dev
+      # libheif (AVIF/HEIF) 需预置到 qxcomp/cmake/libheif.cmake 默认路径：
+      # /opt/vcpkg/installed/arm64-android-release (缺失即阻塞；与本机构建环境一致)
       - name: Download vendor prebuilt libs (curl/openssl/sqlite for arm64)
         run: bash scripts/ci_prebuild_anystik_vendor.sh
       - name: Cache QSkinny arm64
@@ -174,7 +176,7 @@ jobs:
       - name: Build and install QSkinny arm64
         if: steps.cache-qskinny-arm64.outputs.cache-hit != 'true'
         env:
-          ANDROID_NDK_ROOT: /opt/android-ndk-r26b
+          ANDROID_NDK_ROOT: /opt/android-ndk-r25c
         run: |
           git clone https://github.com/uwerat/qskinny.git /tmp/qskinny-arm64
           cd /tmp/qskinny-arm64
@@ -236,7 +238,7 @@ jobs:
             --outputdir "$HOME/qt"
           echo "QTDIR=$HOME/qt/6.7.3/macos" >> $GITHUB_ENV
       - name: Install system dependencies (OpenSSL headers for FindOpenSSL)
-        run: brew install openssl
+        run: brew install openssl libheif pkg-config
       - name: Cache QSkinny
         uses: actions/cache@v4
         id: cache-qskinny
@@ -302,7 +304,7 @@ jobs:
           sudo apt install -y build-essential pkg-config \
             libcurl4-openssl-dev libfreetype-dev libopenal-dev \
             libx11-dev libxext-dev uuid-dev libxss-dev \
-            libssl-dev libsqlite3-dev zlib1g-dev libwebp-dev libtiff-dev
+            libssl-dev libsqlite3-dev zlib1g-dev libwebp-dev libtiff-dev libheif-dev
       - name: Download and extract precompiled Qt3
         run: |
           sudo ln -sv /opt /opu
@@ -369,7 +371,7 @@ jobs:
             libgl-dev libegl-dev libfontconfig-dev libxkbcommon-dev \
             libcurl4-openssl-dev libfreetype-dev libopenal-dev \
             libx11-dev libxext-dev uuid-dev libxss-dev \
-            libssl-dev libsqlite3-dev zlib1g-dev libwebp-dev libtiff-dev
+            libssl-dev libsqlite3-dev zlib1g-dev libwebp-dev libtiff-dev libheif-dev
       - name: Install vcpkg and hjson-cpp
         run: |
           sudo mkdir -p /opt/vcpkg
@@ -406,7 +408,7 @@ jobs:
         run: bash scripts/pollup_deps.sh
       - name: Install Qt5
         run: |
-          brew install qt@5 freetype pkg-config openssl@3
+          brew install qt@5 freetype pkg-config openssl@3 libheif
           echo "/usr/local/opt/qt@5/bin" >> $GITHUB_PATH
           echo "LIBRARY_PATH=$(brew --prefix openssl@3)/lib" >> $GITHUB_ENV
       - name: Verify Qt5 installation

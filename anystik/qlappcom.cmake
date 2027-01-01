@@ -10,6 +10,7 @@ set(QLAPP_SOURCES
     ${QLAPP_DIR}/sticker_db.cpp
     ${QLAPP_DIR}/cache_db.cpp
     ${QLAPP_DIR}/cache_fs.cpp
+    ${QLAPP_DIR}/avif_cache.cpp
     ${QLAPP_DIR}/eventpoller.cpp
     ${QLAPP_DIR}/unknownparser.cpp
 )

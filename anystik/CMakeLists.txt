@@ -155,6 +155,14 @@ target_include_directories(anystik PRIVATE
 
 target_link_libraries(anystik PRIVATE Qsk::QSkinny Qt6::Quick Qt6::Network Qt6::Core Qt6::QuickPrivate Qt6::CorePrivate Qt6::Concurrent Qt6::Xml Qt6::Multimedia)
 
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../qxcomp/cmake/libheif.cmake)
+target_compile_definitions(anystik PRIVATE HAVE_LIBHEIF)
+target_include_directories(anystik PRIVATE ${LIBHEIF_INCLUDE_DIRS})
+if(LIBHEIF_LIBRARY_DIRS)
+    target_link_directories(anystik PRIVATE ${LIBHEIF_LIBRARY_DIRS})
+endif()
+target_link_libraries(anystik PRIVATE ${LIBHEIF_LINK_LIBS})
+
 # 系统 /usr/lib 若存在更新版 Qt6 的未版本化 libQt6*.so，ld 解析 QSkinny 导入目标引入的
 # -lQt6* 时会命中错误版本（符号不匹配）。把 vendored Qt 库目录前置到链接搜索路径。
 set(_VENDORED_QT_LIB "${QT6_GCC_LIB_DIR}")

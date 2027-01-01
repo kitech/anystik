@@ -238,6 +238,36 @@ SQLITE_LIBS   = $$system(pkg-config --libs sqlite3 2>/dev/null)
     message("SQLite: not found via pkg-config (批次 5 StickerStore 之前不影响构建)")
 }
 
+# libheif (AVIF/HEIF image codec) — 复用 qlappcom/avif_cache（qltox 同源）
+# 支持系统 pkg-config (/usr) 与 /opt/vcpkg/installed；缺失则阻塞。
+VCPKG_INSTALLED_DIR = $$(VCPKG_INSTALLED_DIR)
+isEmpty(VCPKG_INSTALLED_DIR): VCPKG_INSTALLED_DIR = /opt/vcpkg/installed
+VCPKG_TRIPLET = $$(VCPKG_TRIPLET)
+isEmpty(VCPKG_TRIPLET) {
+    macx: VCPKG_TRIPLET = x64-osx-dynamic
+    else: VCPKG_TRIPLET = x64-linux-dynamic
+}
+VCPKG_LIBHEIF_PC = $$VCPKG_INSTALLED_DIR/$$VCPKG_TRIPLET/lib/pkgconfig
+
+LIBHEIF_LIBS = $$system(pkg-config --libs libheif 2>/dev/null)
+LIBHEIF_CFLAGS = $$system(pkg-config --cflags libheif 2>/dev/null)
+LIBHEIF_I = $$system(pkg-config --cflags-only-I libheif 2>/dev/null | sed 's/-I//g')
+isEmpty(LIBHEIF_LIBS) {
+    exists($$VCPKG_LIBHEIF_PC/libheif.pc) {
+        LIBHEIF_CFLAGS = $$system(PKG_CONFIG_PATH=$$VCPKG_LIBHEIF_PC pkg-config --cflags libheif 2>/dev/null)
+        LIBHEIF_LIBS = $$system(PKG_CONFIG_PATH=$$VCPKG_LIBHEIF_PC pkg-config --libs libheif 2>/dev/null)
+        LIBHEIF_I = $$system(PKG_CONFIG_PATH=$$VCPKG_LIBHEIF_PC pkg-config --cflags-only-I libheif 2>/dev/null | sed 's/-I//g')
+    }
+}
+isEmpty(LIBHEIF_LIBS) {
+    error("libheif not found (required for AVIF/HEIF). Install libheif dev or provide vcpkg ($$VCPKG_LIBHEIF_PC)")
+}
+QMAKE_CXXFLAGS += $$LIBHEIF_CFLAGS
+INCLUDEPATH += $$LIBHEIF_I
+LIBS += $$LIBHEIF_LIBS
+DEFINES += HAVE_LIBHEIF
+message("libheif: $$LIBHEIF_LIBS")
+
 # TIFF（libtiff，系统库）：Qt3 无 tiff 插件，qimagereader_shim 垫片经 libtiff 解
 # .tif。探测到则 DEFINES=HAVE_LIBTIFF 并链 -ltiff；探测不到维持现状（tiff 被上层
 # 白名单明确拒绝），构建不失败。镜像上面 sqlite 的 pkg-config 探测写法。
